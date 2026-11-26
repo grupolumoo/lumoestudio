@@ -176,3 +176,13 @@ drop policy if exists "equipe edita midia" on storage.objects;
 create policy "equipe edita midia" on storage.objects for update to authenticated using (bucket_id = 'midia');
 drop policy if exists "equipe apaga midia" on storage.objects;
 create policy "equipe apaga midia" on storage.objects for delete to authenticated using (bucket_id = 'midia');
+
+-- ---------------- PERMISSÕES DA API ----------------
+-- Projetos novos do Supabase não liberam sozinhos as tabelas criadas por SQL.
+-- Só a equipe logada (authenticated) e o servidor (service_role) acessam. Visitante anônimo não.
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated, service_role;
+grant usage, select on all sequences in schema public to authenticated, service_role;
+grant execute on all functions in schema public to authenticated, service_role;
+alter default privileges in schema public grant select, insert, update, delete on tables to authenticated, service_role;
+alter default privileges in schema public grant usage, select on sequences to authenticated, service_role;
