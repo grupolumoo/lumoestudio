@@ -42,6 +42,16 @@ export default function ClienteForm({ c = {} }) {
         </div>
       </div>
       <div className="cartao coluna" style={{ gap: 14 }}>
+        <h2>Metas do mês (do contrato)</h2>
+        <div className="grade g4">
+          <I n="meta_videos" l="Vídeos/mês" tipo="number" v={c.metas?.videos ?? ''} />
+          <I n="meta_posts" l="Posts/mês" tipo="number" v={c.metas?.posts ?? ''} />
+          <I n="meta_carrosseis" l="Carrosséis/mês" tipo="number" v={c.metas?.carrosseis ?? ''} />
+          <I n="meta_stories" l="Stories/mês" tipo="number" v={c.metas?.stories ?? ''} />
+        </div>
+        <A n="concorrentes_txt" l="Concorrentes (um por linha: Nome | @instagram | observação)" v={(c.concorrentes || []).map((x) => [x.nome, x.instagram, x.obs].filter(Boolean).join(' | ')).join('\n')} />
+      </div>
+      <div className="cartao coluna" style={{ gap: 14 }}>
         <h2>Contrato e operação</h2>
         <A n="entregas" l="Entregas do contrato" ph="8 vídeos/mês, 12 posts, 1 captação…" />
         <A n="acessos" l="Acessos" ph="Onde ficam os logins (não cole senhas aqui)" />

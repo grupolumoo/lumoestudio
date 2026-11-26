@@ -16,6 +16,7 @@ export default async function Login({ searchParams }) {
           <h2 style={{ marginBottom: 4 }}>Entrar</h2>
           <p className="sub" style={{ margin: 0 }}>Acesso só da equipe.</p>
         </div>
+        <input type="hidden" name="next" value={sp?.next || ''} />
         <label className="campo">E-mail<input className="input" name="email" type="email" required autoComplete="email" /></label>
         <label className="campo">Senha<input className="input" name="senha" type="password" required autoComplete="current-password" /></label>
         {sp?.erro && <div className="aviso">{sp.erro}</div>}

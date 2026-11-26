@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { supabaseServer } from '@/lib/supabase/server'
-import { obterCliente, buscarRefs, listarBoards, listarCaptacoes } from '@/lib/dados'
+import { obterCliente, buscarRefs, listarBoards, listarCaptacoes, listarEntregas, listarCarrosseis } from '@/lib/dados'
 import RefCard from '@/components/RefCard'
 import { igUsuario, dataBR } from '@/lib/util'
 
-const ABAS = [['ficha', 'Ficha'], ['refs', 'Refs que combinam'], ['instagram', 'Instagram'], ['boards', 'Boards'], ['captacoes', 'Captações']]
+const ABAS = [['ficha', 'Ficha'], ['entregas', 'Entregas'], ['refs', 'Refs que combinam'], ['instagram', 'Instagram'], ['boards', 'Boards'], ['captacoes', 'Captações'], ['carrosseis', 'Carrosséis']]
+
+function num(n) { return n == null || n === '' ? '—' : Number(n).toLocaleString('pt-BR') }
 
 function Bloco({ t, v }) {
   if (!v) return null
@@ -37,11 +39,65 @@ export default async function Cliente({ params, searchParams }) {
             {m.fontes?.length > 0 && <p style={{ marginBottom: 0 }}>Fontes: {m.fontes.join(', ')}</p>}
           </div>
         )}
+        {Object.keys(c.metas || {}).length > 0 && <Bloco t="Metas do mês" v={Object.entries(c.metas).map(([k, v]) => `${v} ${k}`).join(' · ')} />}
+        {(c.concorrentes || []).length > 0 && (
+          <div className="cartao">
+            <h3 style={{ color: 'var(--suave)', fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase' }}>Concorrentes</h3>
+            {c.concorrentes.map((x, i) => (
+              <div key={i} style={{ padding: '6px 0', borderTop: i ? '1px solid var(--linha)' : 0 }}>
+                <b>{x.nome}</b>{x.instagram && <> · <a className="laranja" href={`https://www.instagram.com/${String(x.instagram).replace(/^@/, '')}/`} target="_blank" rel="noreferrer">{x.instagram}</a></>}
+                {x.obs && <div style={{ fontSize: 12, color: 'var(--suave)' }}>{x.obs}</div>}
+              </div>
+            ))}
+          </div>
+        )}
         <Bloco t="Regras da marca" v={m.regras} />
         <Bloco t="Não fazer" v={m.nao_fazer} />
         <Bloco t="Acessos" v={c.acessos} />
         <Bloco t="Anotações" v={c.notas} />
         {!c.posicionamento && !c.tom_de_voz && !c.entregas && <div className="vazio">Ficha vazia. <Link className="laranja" href={`/clientes/${c.id}/editar`}>Preencher agora</Link> ou peça pro Claude montar a partir do Instagram e do Drive.</div>}
+      </div>
+    )
+  } else if (aba === 'entregas') {
+    const ent = await listarEntregas(db, { cliente_id: c.id })
+    const comMetrica = ent.filter((e) => e.metricas && Object.keys(e.metricas).length)
+    conteudo = ent.length ? (
+      <>
+        {comMetrica.length > 0 && <p className="sub" style={{ marginTop: -8, marginBottom: 14 }}>★ = acima da média do cliente. Use os destaques como referência do que funciona pra ele.</p>}
+        <table className="tabela">
+          <thead><tr><th></th><th>Entrega</th><th>Tipo</th><th>Quando</th><th>Alcance</th><th>Engaj.</th><th>Salvos</th><th></th></tr></thead>
+          <tbody>
+            {ent.map((e) => (
+              <tr key={e.id}>
+                <td style={{ width: 56 }}>{e.thumb_url ? <img src={e.thumb_url} alt="" style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 6 }} /> : null}</td>
+                <td><b>{e.destaque ? '★ ' : ''}{e.titulo}</b>{e.legenda && <div style={{ fontSize: 12, color: 'var(--suave)', maxWidth: 460, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.legenda}</div>}</td>
+                <td><span className="chip">{e.tipo || '—'}</span></td>
+                <td style={{ color: 'var(--suave)', whiteSpace: 'nowrap' }}>{dataBR(e.publicado_em || e.mes)}</td>
+                <td>{num(e.metricas?.alcance ?? e.metricas?.views)}</td>
+                <td>{num(e.metricas?.engajamento ?? ((e.metricas?.curtidas || 0) + (e.metricas?.comentarios || 0) || null))}</td>
+                <td>{num(e.metricas?.salvos)}</td>
+                <td className="linha" style={{ flexWrap: 'nowrap' }}>
+                  {e.link && <a className="btn peq" href={e.link} target="_blank" rel="noreferrer">Post ↗</a>}
+                  {e.drive_url && <a className="btn peq" href={e.drive_url} target="_blank" rel="noreferrer">Drive ↗</a>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    ) : <div className="vazio">Nada ainda. Peça pro Claude: “puxa do mLabs e do Drive as entregas de {c.nome} no Lumo Estúdio”.</div>
+  } else if (aba === 'carrosseis') {
+    const cs = await listarCarrosseis(db, { cliente_id: c.id })
+    conteudo = (
+      <div className="coluna">
+        <Link href={`/carrossel?cliente=${c.id}`} className="btn prim" style={{ alignSelf: 'flex-start' }}>+ Novo carrossel</Link>
+        {cs.map((k) => (
+          <Link key={k.id} href={`/carrossel/${k.id}`} className="cartao linha entre">
+            <span><b>{k.titulo}</b><br /><small style={{ color: 'var(--suave)' }}>{(k.slides || []).length} slides · {dataBR(k.atualizado_em)}</small></span>
+            <span className="chip">{k.status}</span>
+          </Link>
+        ))}
+        {!cs.length && <div className="vazio">Nenhum carrossel ainda.</div>}
       </div>
     )
   } else if (aba === 'refs') {

@@ -9,6 +9,8 @@ const ITENS = [
   { href: '/refs', ico: '▦', txt: 'Banco de refs' },
   { href: '/clientes', ico: '◐', txt: 'Clientes' },
   { href: '/boards', ico: '✓', txt: 'Boards' },
+  { href: '/carrossel', ico: '▤', txt: 'Carrossel' },
+  { href: '/calendario', ico: '▣', txt: 'Calendário' },
   { href: '/captacao', ico: '●', txt: 'Captação' },
   { href: '/radar', ico: '◭', txt: 'Radar de trends' },
   { href: '/claude', ico: '✳', txt: 'Conectar Claude' },

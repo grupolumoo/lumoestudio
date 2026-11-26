@@ -19,6 +19,7 @@ export default async function Caixa() {
         </div>
       </div>
       <div className="colar"><ColarForm acao={colarLinks} /></div>
+      <p className="sub" style={{ marginTop: 10 }}>📱 Salvar direto do Instagram/TikTok no celular? <a className="laranja" href="/instalar">Instale o app do Estúdio</a>.</p>
 
       <div className="comando mt">
         <span><b className="laranja">Pro Claude:</b> {COMANDO}</span>

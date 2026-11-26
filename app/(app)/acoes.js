@@ -102,6 +102,16 @@ export async function salvarClienteForm(form) {
     acessos: txt(form, 'acessos'),
     notas: txt(form, 'notas'),
     ativo: form.get('ativo') !== 'nao',
+    metas: Object.fromEntries(['videos', 'posts', 'carrosseis', 'stories'].map((k) => [k, Number(form.get('meta_' + k)) || 0]).filter(([, v]) => v > 0)),
+    concorrentes: String(form.get('concorrentes_txt') || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+      const [nome, instagram, obs] = l.split('|').map((x) => x.trim())
+      return { nome, instagram: instagram || null, obs: obs || null }
+    }),
+    metas: Object.fromEntries(['videos', 'posts', 'carrosseis', 'stories'].map((k) => [k, Number(form.get('meta_' + k)) || 0]).filter(([, v]) => v > 0)),
+    concorrentes: String(form.get('concorrentes_txt') || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+      const [nome, instagram, obs] = l.split('|').map((x) => x.trim())
+      return { nome, instagram: instagram || null, obs: obs || null }
+    }),
     manual: {
       cores: listaDeTexto(form.get('manual_cores')),
       fontes: listaDeTexto(form.get('manual_fontes')),
@@ -238,4 +248,76 @@ export async function apagarTrend(id) {
   const { db } = await sessao()
   await db.from('trends').delete().eq('id', id)
   revalidatePath('/radar')
+}
+
+// ---------- carrossel ----------
+
+const MODELO_CARROSSEL = [
+  { layout: 'capa', titulo: 'Título que *para* o scroll', texto: 'Uma linha que promete o que vem a seguir' },
+  { layout: 'texto', titulo: 'O problema', texto: 'Explique em 2 ou 3 frases a dor que o público sente.' },
+  { layout: 'lista', titulo: 'O que fazer', itens: ['Primeiro passo', 'Segundo passo', 'Terceiro passo'] },
+  { layout: 'numero', numero: '3x', titulo: 'Um dado que prova', texto: 'Fonte do dado aqui' },
+  { layout: 'cta', titulo: 'Gostou? *Salva* e manda pra quem precisa.', texto: '' },
+]
+
+export async function novoCarrossel(form) {
+  const { db } = await sessao()
+  const c = await D.salvarCarrossel(db, {
+    titulo: txt(form, 'titulo') || 'Carrossel sem nome',
+    cliente_id: txt(form, 'cliente_id'),
+    formato: txt(form, 'formato') || '4:5',
+    slides: MODELO_CARROSSEL,
+  })
+  revalidatePath('/carrossel')
+  redirect(`/carrossel/${c.id}`)
+}
+
+export async function salvarCarrosselAcao(id, dados) {
+  const { db } = await sessao()
+  await D.salvarCarrossel(db, { ...dados, id })
+  return { ok: true }
+}
+
+export async function apagarCarrossel(id) {
+  const { db } = await sessao()
+  await db.from('carrosseis').delete().eq('id', id)
+  revalidatePath('/carrossel')
+  redirect('/carrossel')
+}
+
+// ---------- calendário ----------
+
+export async function novoItemCalendario(form) {
+  const { db } = await sessao()
+  await D.salvarCalendario(db, [{
+    cliente_id: txt(form, 'cliente_id'),
+    data: txt(form, 'data'),
+    titulo: txt(form, 'titulo'),
+    formato: txt(form, 'formato') || 'reels',
+    status: 'ideia',
+    descricao: txt(form, 'descricao'),
+  }])
+  revalidatePath('/calendario')
+}
+
+export async function mudarItemCalendario(id, campos) {
+  const { db } = await sessao()
+  await D.salvarCalendario(db, [{ id, ...campos }])
+  revalidatePath('/calendario')
+}
+
+export async function apagarItemCalendario(id) {
+  const { db } = await sessao()
+  await db.from('calendario').delete().eq('id', id)
+  revalidatePath('/calendario')
+}
+
+// ---------- compartilhar do celular ----------
+
+export async function anotarCompartilhado(form) {
+  const { db } = await sessao()
+  const nota = txt(form, 'nota')
+  const ids = form.getAll('ids').map(String)
+  if (nota && ids.length) await db.from('referencias').update({ nota }).in('id', ids)
+  redirect('/caixa')
 }

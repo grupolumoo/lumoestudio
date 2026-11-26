@@ -219,3 +219,37 @@ label.campo { display: flex; flex-direction: column; gap: 6px; font-size: 11px; 
 .anel-lumo { position: fixed; right: -140px; bottom: -140px; width: 420px; height: 420px; border-radius: 50%; border: 34px solid var(--acao); opacity: .07; pointer-events: none; z-index: 0; }
 .publico { padding-top: 70px; }
 @media (max-width: 760px) { .faixa-lumo { letter-spacing: .18em; font-size: 9px; } .anel-lumo { display: none; } }
+
+/* ---------- roteiro imprimível (padrão Lumo) ---------- */
+.roteiro-doc { background: #fff; color: #1a1a1a; max-width: 900px; margin: 0 auto; padding: 48px 56px; border-radius: 8px; font-family: var(--fonte); }
+.roteiro-doc header { border-bottom: 3px solid var(--acao); padding-bottom: 18px; margin-bottom: 22px; }
+.rt-tag { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--acao); }
+.rt-tab { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
+.rt-tab th, .rt-tab td { border: 1px solid #d9d4cf; padding: 9px 12px; text-align: left; vertical-align: top; }
+.rt-tab th { background: #f4efea; font-weight: 700; width: 120px; }
+.rt-indice thead th { background: #1a1a1a; color: #fff; width: auto; }
+.rt-obj { font-size: 14px; background: #fff4ee; border-left: 4px solid var(--acao); padding: 12px 14px; }
+.rt-video { margin-top: 26px; page-break-inside: avoid; }
+.rt-video h2 { font-family: var(--titulo); font-size: 20px; border-bottom: 1px solid #e5dfd9; padding-bottom: 8px; color: #1a1a1a; }
+.rt-video h3 { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--acao); margin: 14px 0 6px; }
+.rt-video p, .rt-video li { font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+.rt-linhas { height: 70px; background: repeating-linear-gradient(transparent, transparent 22px, #ddd 23px); }
+@media print {
+  body { background: #fff !important; }
+  body::before, .lateral, .faixa-lumo, .nao-imprimir { display: none !important; }
+  .app { display: block; }
+  .conteudo { padding: 0; }
+  .roteiro-doc { padding: 0; max-width: none; border-radius: 0; }
+}
+
+/* ---------- calendário ---------- */
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal-cab { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--fraco); padding: 4px 8px; }
+.cal-dia { background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; min-height: 118px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+.cal-dia.fora { opacity: .35; }
+.cal-dia.hoje { border-color: var(--acao); }
+.cal-num { font-size: 12px; font-weight: 800; color: var(--suave); }
+.cal-item { font-size: 11.5px; line-height: 1.3; padding: 5px 7px; border-radius: 7px; background: var(--papel-2); border-left: 3px solid var(--acao); cursor: pointer; text-align: left; color: var(--texto); font-family: var(--fonte); border-top: 0; border-right: 0; border-bottom: 0; width: 100%; }
+.cal-item small { display: block; color: var(--suave); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.st-publicado, .st-aprovado { opacity: .55; text-decoration: line-through; }
+@media (max-width: 900px) { .cal { grid-template-columns: 1fr; } .cal-cab { display: none; } .cal-dia.fora { display: none; } .cal-dia { min-height: 0; } }

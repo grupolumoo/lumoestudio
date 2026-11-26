@@ -67,6 +67,7 @@ export default function ModoSet({ inicial, refs, salvar }) {
               </div>
               <textarea className="area" placeholder="Fala / texto da cena" value={b.fala} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, fala: e.target.value }))} />
               <input className="input" placeholder="Observações (luz, figurino, props)" value={b.obs} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, obs: e.target.value }))} />
+              <textarea className="area" style={{ minHeight: 60 }} placeholder="Legenda do post com CTA" value={b.legenda || ''} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, legenda: e.target.value }))} />
               {b.takes.map((t, ti) => (
                 <div key={t.id} className="linha" style={{ flexWrap: 'nowrap' }}>
                   <span className="chip">{ti + 1}</span>
@@ -97,7 +98,7 @@ export default function ModoSet({ inicial, refs, salvar }) {
         </div>
       ))}
 
-      {editar && <button className="btn" onClick={() => setC({ ...c, blocos: [...c.blocos, { id: id(), titulo: 'Nova cena', referencia_id: null, fala: '', obs: '', takes: [] }] })}>+ Cena</button>}
+      {editar && <button className="btn" onClick={() => setC({ ...c, blocos: [...c.blocos, { id: id(), titulo: 'Nova cena', referencia_id: null, fala: '', obs: '', legenda: '', takes: [] }] })}>+ Cena</button>}
       {!c.blocos.length && !editar && <div className="vazio">Sem cenas ainda. Clique em “Editar roteiro” ou peça pro Claude: “monta o roteiro dessa captação”.</div>}
 
       <div className="set-bloco mt">
