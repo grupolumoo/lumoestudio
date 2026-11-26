@@ -9,7 +9,14 @@ export async function entrar(form) {
   if (lista.length && !lista.includes(email)) redirect('/login?erro=' + encodeURIComponent('Esse e-mail não está na equipe.'))
   const db = await supabaseServer()
   const { error } = await db.auth.signInWithPassword({ email, password: senha })
-  if (error) redirect('/login?erro=' + encodeURIComponent('E-mail ou senha incorretos.'))
+  if (error) {
+    const msg = /api key|apikey|jwt|401/i.test(error.message) || error.status === 401
+      ? 'Configuração: a chave do Supabase na Vercel está errada (NEXT_PUBLIC_SUPABASE_ANON_KEY).'
+      : /not confirmed/i.test(error.message)
+        ? 'E-mail ainda não confirmado. Use "Primeiro acesso" abaixo.'
+        : 'E-mail ou senha incorretos.'
+    redirect('/login?erro=' + encodeURIComponent(msg))
+  }
   redirect('/')
 }
 
