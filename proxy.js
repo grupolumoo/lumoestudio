@@ -20,7 +20,7 @@ export async function proxy(request) {
   )
   const { data: { user } } = await supabase.auth.getUser()
   const path = request.nextUrl.pathname
-  if (!user && !['/login', '/esqueci', '/definir-senha'].includes(path)) {
+  if (!user && !['/login', '/esqueci', '/definir-senha', '/api/entrar'].includes(path)) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     url.search = ''

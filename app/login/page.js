@@ -1,4 +1,3 @@
-import { entrar } from './actions'
 import Logo from '@/components/Logo'
 import PegarConvite from '@/components/PegarConvite'
 
@@ -11,7 +10,7 @@ export default async function Login({ searchParams }) {
       <PegarConvite />
       <div className="faixa-lumo fixa">LUMO REC <i /> CONTEÚDO E COMUNICAÇÃO</div>
       <span className="anel-lumo" />
-      <form action={entrar} className="cartao coluna" style={{ gap: 16 }}>
+      <form action="/api/entrar" method="post" className="cartao coluna" style={{ gap: 16 }}>
         <div className="marca" style={{ padding: 0 }}><Logo grande /></div>
         <div>
           <h2 style={{ marginBottom: 4 }}>Entrar</h2>
