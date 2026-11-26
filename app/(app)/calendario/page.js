@@ -61,10 +61,11 @@ export default async function Calendario({ searchParams }) {
             <div key={p.id} className="cartao" style={{ padding: 14, borderLeft: `4px solid ${p.cor || 'var(--acao)'}` }}>
               <b style={{ fontSize: 13 }}>{p.nome}</b>
               {metas.length ? metas.map(([k, v]) => {
-                const n = p.planejado[k] || 0
+                const ar = p.feito[k] || 0
+                const n = Math.max(p.planejado[k] || 0, ar)
                 return (
                   <div key={k} style={{ marginTop: 8 }}>
-                    <div className="linha entre" style={{ fontSize: 12 }}><span>{META_ROT[k] || k}</span><span style={{ color: n >= v ? 'var(--verde)' : 'var(--amarelo)' }}>{n}/{v}</span></div>
+                    <div className="linha entre" style={{ fontSize: 12 }}><span>{META_ROT[k] || k}{ar ? <span className="sub"> · {ar} no ar</span> : null}</span><span style={{ color: n >= v ? 'var(--verde)' : 'var(--amarelo)' }}>{n}/{v}</span></div>
                     <div className="barra" style={{ height: 5 }}><div style={{ width: Math.min(100, (n / v) * 100) + '%', background: n >= v ? 'var(--verde)' : 'var(--acao)' }} /></div>
                   </div>
                 )
