@@ -48,7 +48,7 @@ export default async function Painel() {
             <div className="linha entre"><h2 style={{ margin: 0 }}>Radar</h2><Link href="/radar" className="chip">abrir →</Link></div>
             {trends.slice(0, 6).map((t) => (
               <div key={t.id} className="secao" style={{ marginTop: 12, paddingTop: 12 }}>
-                <div className="linha entre"><b>{t.titulo}</b><span className="chip acao">{'●'.repeat(t.forca || 1)}</span></div>
+                <div className="linha entre" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}><b>{t.titulo}</b><span className="forca" title={`força ${t.forca || 1} de 5`}>{[1, 2, 3, 4, 5].map((k) => <i key={k} className={k <= (t.forca || 1) ? 'on' : ''} />)}</span></div>
                 <div style={{ color: 'var(--suave)', fontSize: 12 }}>{t.tipo} · {t.plataforma}{t.valida_ate ? ' · até ' + dataBR(t.valida_ate) : ''}</div>
               </div>
             ))}

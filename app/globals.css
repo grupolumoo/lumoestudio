@@ -277,3 +277,8 @@ a.chip:hover { color: var(--texto); }
 .cal-item small { display: block; color: var(--suave); font-size: 11px; }
 .st-publicado, .st-aprovado { opacity: .5; text-decoration: line-through; }
 @media (max-width: 900px) { .cal { grid-template-columns: 1fr; } .cal-cab { display: none; } .cal-dia.fora { display: none; } .cal-dia { min-height: 0; } }
+
+/* força da trend: 5 barrinhas */
+.forca { display: inline-flex; gap: 2px; flex: none; padding-top: 5px; }
+.forca i { width: 4px; height: 10px; border-radius: 2px; background: var(--linha); }
+.forca i.on { background: var(--acao); }
