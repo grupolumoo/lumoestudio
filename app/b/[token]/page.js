@@ -15,8 +15,6 @@ export default async function BoardCliente({ params }) {
   if (!b) notFound()
   return (
     <main className="publico">
-      <div className="faixa-lumo fixa">LUMO REC <i /> CONTEÚDO E COMUNICAÇÃO</div>
-      <span className="anel-lumo" />
       <div className="marca" style={{ padding: '10px 0 34px' }}><Logo grande sub="" /></div>
       <div className="sobre">{b.cliente?.nome ? `Para ${b.cliente.nome}` : 'Aprovação'}</div>
       <h1 style={{ fontSize: 38 }}>{b.titulo}</h1>

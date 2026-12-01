@@ -12,7 +12,6 @@ export default async function AppLayout({ children }) {
     <div className="app">
       <Nav contagens={{ caixa: count || 0 }} email={user.email} sair={sair} />
       <main className="conteudo">
-        <div className="faixa-lumo">LUMO REC <i /> CONTEÚDO E COMUNICAÇÃO</div>
         {children}
       </main>
     </div>

@@ -11,7 +11,7 @@ function num(n) { return n == null || n === '' ? '—' : Number(n).toLocaleStrin
 
 function Bloco({ t, v }) {
   if (!v) return null
-  return <div className="cartao"><h3 style={{ color: 'var(--suave)', fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase' }}>{t}</h3><div style={{ whiteSpace: 'pre-wrap' }}>{v}</div></div>
+  return <div className="cartao"><h3 style={{ color: 'var(--suave)', fontSize: 13, fontWeight: 600 }}>{t}</h3><div style={{ whiteSpace: 'pre-wrap' }}>{v}</div></div>
 }
 
 export default async function Cliente({ params, searchParams }) {
@@ -34,7 +34,7 @@ export default async function Cliente({ params, searchParams }) {
         <Bloco t="Entregas do contrato" v={c.entregas} />
         {(m.cores?.length > 0 || m.fontes?.length > 0) && (
           <div className="cartao">
-            <h3 style={{ color: 'var(--suave)', fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase' }}>Manual</h3>
+            <h3 style={{ color: 'var(--suave)', fontSize: 13, fontWeight: 600 }}>Manual</h3>
             <div className="linha">{(m.cores || []).map((cor) => <span key={cor} className="chip"><span style={{ width: 12, height: 12, borderRadius: 4, background: cor, display: 'inline-block' }} />{cor}</span>)}</div>
             {m.fontes?.length > 0 && <p style={{ marginBottom: 0 }}>Fontes: {m.fontes.join(', ')}</p>}
           </div>
@@ -42,7 +42,7 @@ export default async function Cliente({ params, searchParams }) {
         {Object.keys(c.metas || {}).length > 0 && <Bloco t="Metas do mês" v={Object.entries(c.metas).map(([k, v]) => `${v} ${k}`).join(' · ')} />}
         {(c.concorrentes || []).length > 0 && (
           <div className="cartao">
-            <h3 style={{ color: 'var(--suave)', fontSize: 11, letterSpacing: '.12em', textTransform: 'uppercase' }}>Concorrentes</h3>
+            <h3 style={{ color: 'var(--suave)', fontSize: 13, fontWeight: 600 }}>Concorrentes</h3>
             {c.concorrentes.map((x, i) => (
               <div key={i} style={{ padding: '6px 0', borderTop: i ? '1px solid var(--linha)' : 0 }}>
                 <b>{x.nome}</b>{x.instagram && <> · <a className="laranja" href={`https://www.instagram.com/${String(x.instagram).replace(/^@/, '')}/`} target="_blank" rel="noreferrer">{x.instagram}</a></>}

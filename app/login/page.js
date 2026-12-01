@@ -8,8 +8,6 @@ export default async function Login({ searchParams }) {
   return (
     <main className="login">
       <PegarConvite />
-      <div className="faixa-lumo fixa">LUMO REC <i /> CONTEÚDO E COMUNICAÇÃO</div>
-      <span className="anel-lumo" />
       <form action="/api/entrar" method="post" className="cartao coluna" style={{ gap: 16 }}>
         <div className="marca" style={{ padding: 0 }}><Logo grande /></div>
         <div>

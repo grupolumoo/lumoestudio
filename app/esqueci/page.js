@@ -7,8 +7,6 @@ export default async function Esqueci({ searchParams }) {
   const sp = await searchParams
   return (
     <main className="login">
-      <div className="faixa-lumo fixa">LUMO REC <i /> CONTEÚDO E COMUNICAÇÃO</div>
-      <span className="anel-lumo" />
       <form action={enviarLink} className="cartao coluna" style={{ gap: 16 }}>
         <div className="marca" style={{ padding: 0 }}><Logo grande /></div>
         {sp?.ok ? (

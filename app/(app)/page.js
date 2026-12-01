@@ -17,18 +17,17 @@ export default async function Painel() {
     <>
       <div className="topo-pagina">
         <div>
-          <div className="sobre">Lumo Estúdio</div>
-          <h1>O que a gente vai <span className="laranja">criar</span> hoje?</h1>
+                    <h1>O que a gente vai <span className="laranja">criar</span> hoje?</h1>
           <p className="sub">Salve tudo que for bom, deixe o Claude organizar e chegue no cliente com a gravação pronta.</p>
         </div>
         <Link href="/caixa" className="btn prim">+ Salvar referência</Link>
       </div>
 
-      <div className="grade g4">
-        <Link href="/caixa" className="cartao"><div className="numero laranja">{n.caixa}</div><div className="rotulo">Na caixa de entrada</div></Link>
-        <Link href="/refs" className="cartao"><div className="numero">{n.refs}</div><div className="rotulo">Refs prontas pra usar</div></Link>
-        <Link href="/clientes" className="cartao"><div className="numero">{n.clientes}</div><div className="rotulo">Clientes ativos</div></Link>
-        <Link href="/radar" className="cartao"><div className="numero">{n.trends_ativas}</div><div className="rotulo">Trends no radar</div></Link>
+      <div className="grade g4 stats">
+        <Link href="/caixa" className="cartao stat c-laranja"><div className="numero">{n.caixa}</div><div className="rotulo">Na caixa de entrada</div></Link>
+        <Link href="/refs" className="cartao stat c-azul"><div className="numero">{n.refs}</div><div className="rotulo">Refs prontas pra usar</div></Link>
+        <Link href="/clientes" className="cartao stat c-verde"><div className="numero">{n.clientes}</div><div className="rotulo">Clientes ativos</div></Link>
+        <Link href="/radar" className="cartao stat c-amarelo"><div className="numero">{n.trends_ativas}</div><div className="rotulo">Trends no radar</div></Link>
       </div>
 
       {n.caixa > 0 && (

@@ -52,8 +52,6 @@ export default function DefinirSenha() {
 
   return (
     <main className="login">
-      <div className="faixa-lumo fixa">LUMO REC <i /> CONTEÚDO E COMUNICAÇÃO</div>
-      <span className="anel-lumo" />
       <div className="cartao coluna" style={{ gap: 16 }}>
         <div className="marca" style={{ padding: 0 }}><Logo grande /></div>
         {estado === 'carregando' && <p className="sub">Validando seu link…</p>}
