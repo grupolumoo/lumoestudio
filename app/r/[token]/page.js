@@ -17,7 +17,8 @@ export default async function RoteiroCliente({ params }) {
   const { c, refs } = r
   const blocos = c.blocos || []
   const respondidos = blocos.filter((b) => b.aprovacao && b.aprovacao.decisao !== 'pendente').length
-  const comFala = blocos.filter((b) => b.fala && !lerFala(b.fala).semFala).length
+  const falado = (b) => !!(b.fala && (b.tela?.length || !lerFala(b.fala).semFala))
+  const comFala = blocos.filter(falado).length
 
   return (
     <main className="publico">
@@ -38,12 +39,11 @@ export default async function RoteiroCliente({ params }) {
       <div className="rv-lista mt">
         {blocos.map((b, i) => {
           const ref = refs[b.referencia_id]
-          const { semFala } = lerFala(b.fala)
           return (
             <Link key={b.id} href={`/r/${token}/${i + 1}`} className="rv-card">
               <div className="rv-thumb">{ref?.thumb_url && !/cdninstagram|fbcdn|tiktokcdn/.test(ref.thumb_url) ? <img src={ref.thumb_url} alt="" /> : <span>{String(i + 1).padStart(2, '0')}</span>}</div>
               <div className="coluna" style={{ gap: 6, minWidth: 0 }}>
-                <div className="sobre" style={{ margin: 0 }}>Vídeo {String(i + 1).padStart(2, '0')} · {b.fala ? (semFala ? 'imagem + texto' : 'com fala') : 'imagem + texto'}</div>
+                <div className="sobre" style={{ margin: 0 }}>Vídeo {String(i + 1).padStart(2, '0')} · {falado(b) ? 'com fala' : 'imagem + texto'}</div>
                 <b className="rv-titulo">{b.titulo}</b>
                 <Status a={b.aprovacao} />
               </div>

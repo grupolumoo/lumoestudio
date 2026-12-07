@@ -20,7 +20,11 @@ export default async function VideoCliente({ params }) {
   const b = blocos[i]
   if (!b) notFound()
   const ref = refs[b.referencia_id]
-  const { semFala, texto } = lerFala(b.fala)
+  // Formato novo: fala / tela / audio separados. Formato antigo: "Sem fala. Texto: ..." dentro de fala.
+  const antigo = lerFala(b.fala)
+  const tela = b.tela?.length ? b.tela : antigo.semFala && antigo.texto ? [antigo.texto] : []
+  const fala = b.tela?.length || !antigo.semFala ? (b.fala || '').trim() : ''
+  const temFala = !!fala
   const total = blocos.length
   const anterior = i > 0 ? `/r/${token}/${i}` : null
   const proximo = i < total - 1 ? `/r/${token}/${i + 2}` : null
@@ -52,17 +56,35 @@ export default async function VideoCliente({ params }) {
         <div>
           <div className="chips" style={{ marginBottom: 10 }}>
             <span className="chip acao">Vídeo {i + 1} de {total}</span>
-            <span className="chip">{b.fala && !semFala ? '🎙️ com fala' : '🎬 imagem + texto na edição'}</span>
+            <span className="chip">{temFala ? '🎙️ com fala' : '🎬 imagem + texto na edição'}</span>
             <Status a={b.aprovacao} />
           </div>
           <h1 style={{ fontSize: 28 }}>{b.titulo}</h1>
 
           {b.nota_cliente && <div className="aviso" style={{ marginTop: 12 }}><b>Da referência pra você:</b> {b.nota_cliente}</div>}
 
-          {texto && (
+          {temFala && (
             <div className="secao">
-              <h2>{b.fala && !semFala ? 'O que vai ser falado' : 'O que aparece escrito / no áudio'}</h2>
-              <p className="rv-fala">{texto}</p>
+              <h2>🎙️ O que vai ser falado</h2>
+              <p className="sub" style={{ margin: '0 0 10px' }}>Falado pra câmera, do jeito que está aqui.</p>
+              <blockquote className="rv-fala-bloco">{fala}</blockquote>
+            </div>
+          )}
+
+          {tela.length > 0 && (
+            <div className="secao">
+              <h2>📝 O que aparece escrito na tela</h2>
+              <p className="sub" style={{ margin: '0 0 10px' }}>Entra na edição, na ordem abaixo. Ninguém fala esses textos.</p>
+              <ol className="rv-tela">
+                {tela.map((t, k) => <li key={k}><span className="rv-tela-n">{k === 0 ? 'Abre' : k === tela.length - 1 && tela.length > 2 ? 'Fecha' : `${k + 1}º`}</span><span>{t}</span></li>)}
+              </ol>
+            </div>
+          )}
+
+          {b.audio && (
+            <div className="secao">
+              <h2>🔊 Áudio</h2>
+              <p className="rv-fala">{b.audio}</p>
             </div>
           )}
 

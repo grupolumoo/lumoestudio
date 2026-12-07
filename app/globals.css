@@ -293,3 +293,7 @@ a.chip:hover { color: var(--texto); }
 .rv-fala { font-size: 16.5px; line-height: 1.6; margin: 0; }
 .rv-takes { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; line-height: 1.5; }
 .decisao button.on.aj { background: #c98a00; border-color: #c98a00; color: #fff; }
+.rv-fala-bloco { margin: 0; padding: 16px 20px; border-left: 4px solid var(--acao); background: var(--papel); border-radius: 0 12px 12px 0; font-size: 17px; line-height: 1.6; }
+.rv-tela { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rv-tela li { display: flex; gap: 12px; align-items: baseline; background: #1f1d1a; color: #fff; padding: 12px 16px; border-radius: 12px; font-weight: 600; font-size: 15.5px; line-height: 1.45; }
+.rv-tela-n { flex: none; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--acao); min-width: 38px; }

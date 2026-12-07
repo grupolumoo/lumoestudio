@@ -42,6 +42,8 @@ export default async function Roteiro({ params }) {
           <section key={b.id} className="rt-video">
             <h2>Vídeo {String(i + 1).padStart(2, '0')} · {b.titulo}</h2>
             {b.fala && <><h3>Roteiro falado</h3><p>{b.fala}</p></>}
+            {b.tela?.length > 0 && <><h3>Texto na tela</h3><ol>{b.tela.map((t, k) => <li key={k}>{t}</li>)}</ol></>}
+            {b.audio && <><h3>Áudio</h3><p>{b.audio}</p></>}
             {direcao(b).length > 0 && <><h3>Orientação de gravação</h3><ul>{direcao(b).map((d, k) => <li key={k}>{d}</li>)}</ul></>}
             {b.legenda && <><h3>Legenda com CTA</h3><p>{b.legenda}</p></>}
             <h3>Observações do cliente</h3>
