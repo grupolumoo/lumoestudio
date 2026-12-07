@@ -41,7 +41,7 @@ export default async function RoteiroCliente({ params }) {
           const { semFala } = lerFala(b.fala)
           return (
             <Link key={b.id} href={`/r/${token}/${i + 1}`} className="rv-card">
-              <div className="rv-thumb">{ref?.thumb_url ? <img src={ref.thumb_url} alt="" /> : <span>{String(i + 1).padStart(2, '0')}</span>}</div>
+              <div className="rv-thumb">{ref?.thumb_url && !/cdninstagram|fbcdn|tiktokcdn/.test(ref.thumb_url) ? <img src={ref.thumb_url} alt="" /> : <span>{String(i + 1).padStart(2, '0')}</span>}</div>
               <div className="coluna" style={{ gap: 6, minWidth: 0 }}>
                 <div className="sobre" style={{ margin: 0 }}>Vídeo {String(i + 1).padStart(2, '0')} · {b.fala ? (semFala ? 'imagem + texto' : 'com fala') : 'imagem + texto'}</div>
                 <b className="rv-titulo">{b.titulo}</b>
