@@ -31,5 +31,5 @@ export async function proxy(request) {
 
 export const config = {
   // fora daqui: arquivos estáticos, o MCP e o board público do cliente
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/mcp|b/|sw.js|manifest.webmanifest|.*\\.(?:png|jpg|jpeg|svg|webp|ico|woff2|txt)$).*)'],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/mcp|b/|r/|sw.js|manifest.webmanifest|.*\\.(?:png|jpg|jpeg|svg|webp|ico|woff2|txt)$).*)'],
 }
