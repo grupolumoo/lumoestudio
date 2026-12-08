@@ -65,7 +65,9 @@ export default function ModoSet({ inicial, refs, salvar }) {
                 <input className="input" value={b.titulo} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, titulo: e.target.value }))} />
                 <button className="btn peq perigo" onClick={() => setC({ ...c, blocos: c.blocos.filter((_, i) => i !== bi) })}>Remover cena</button>
               </div>
-              <textarea className="area" placeholder="Fala / texto da cena" value={b.fala} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, fala: e.target.value }))} />
+              <textarea className="area" placeholder="🎙 Fala (só o que é falado pra câmera)" value={b.fala} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, fala: e.target.value }))} />
+              <textarea className="area" style={{ minHeight: 70 }} placeholder="📝 Texto na tela (uma linha por texto, na ordem)" value={(b.tela || []).join('\n')} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, tela: e.target.value.split('\n') }))} />
+              <input className="input" placeholder="🔊 Áudio (trilha, som, narração em off)" value={b.audio || ''} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, audio: e.target.value }))} />
               <input className="input" placeholder="Observações (luz, figurino, props)" value={b.obs} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, obs: e.target.value }))} />
               <textarea className="area" style={{ minHeight: 60 }} placeholder="Legenda do post com CTA" value={b.legenda || ''} onChange={(e) => mudaBloco(bi, (x) => ({ ...x, legenda: e.target.value }))} />
               {b.takes.map((t, ti) => (
@@ -85,6 +87,13 @@ export default function ModoSet({ inicial, refs, salvar }) {
                 {b.referencia_id && refMap[b.referencia_id] && <a href={refMap[b.referencia_id].url} target="_blank" rel="noreferrer" className="chip acao">ver ref ↗</a>}
               </div>
               {b.fala && <p style={{ fontSize: 16, whiteSpace: 'pre-wrap', margin: '10px 0' }}>🎙 {b.fala}</p>}
+              {b.tela?.filter(Boolean).length > 0 && (
+                <div style={{ margin: '10px 0' }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--suave)', marginBottom: 4 }}>📝 TEXTO NA TELA</div>
+                  <ol style={{ margin: 0, paddingLeft: 20, fontSize: 15, lineHeight: 1.5 }}>{b.tela.filter(Boolean).map((t, k) => <li key={k}>{t}</li>)}</ol>
+                </div>
+              )}
+              {b.audio && <p style={{ margin: '6px 0', fontSize: 14 }}>🔊 {b.audio}</p>}
               {b.obs && <p style={{ color: 'var(--suave)', margin: '6px 0' }}>{b.obs}</p>}
               {b.takes.map((t, ti) => (
                 <div key={t.id} className={'set-take' + (t.feito ? ' feito' : '')} onClick={() => mudaTake(bi, ti, (x) => ({ ...x, feito: !x.feito }))}>
@@ -98,7 +107,7 @@ export default function ModoSet({ inicial, refs, salvar }) {
         </div>
       ))}
 
-      {editar && <button className="btn" onClick={() => setC({ ...c, blocos: [...c.blocos, { id: id(), titulo: 'Nova cena', referencia_id: null, fala: '', obs: '', legenda: '', takes: [] }] })}>+ Cena</button>}
+      {editar && <button className="btn" onClick={() => setC({ ...c, blocos: [...c.blocos, { id: id(), titulo: 'Nova cena', referencia_id: null, fala: '', tela: [], audio: '', obs: '', legenda: '', takes: [] }] })}>+ Cena</button>}
       {!c.blocos.length && !editar && <div className="vazio">Sem cenas ainda. Clique em “Editar roteiro” ou peça pro Claude: “monta o roteiro dessa captação”.</div>}
 
       <div className="set-bloco mt">
